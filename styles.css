@@ -1,0 +1,290 @@
+/* ========================================
+   РУССКАЯ ЛИТЕРАТУРА 2025–2026 — STYLES (FIXED)
+   ======================================== */
+
+:root {
+  --bg-paper: #f4f1ea;
+  --bg-dark: #1a1614;
+  --text-main: #2c241f;
+  --text-muted: #5c4f47;
+  --accent-burgundy: #6b2d3e;
+  --accent-gold: #b89548;
+  --accent-ink: #0f0c0a;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'PT Serif', serif;
+  --font-decorative: 'Cormorant Garamond', serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-burgundy) var(--bg-paper);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-paper);
+  color: var(--text-main);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* --- PAPER TEXTURE --- */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  background-image: url("image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- INK BACKGROUND --- */
+.ink-spread {
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 120%;
+  height: 140%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(107, 45, 62, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(184, 149, 72, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* --- HERO --- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(180deg, var(--bg-paper) 0%, #e8e2d6 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 2px);
+  pointer-events: none;
+}
+
+.title-main {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.title-main::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--accent-burgundy);
+}
+
+.subtitle {
+  font-family: var(--font-decorative);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-style: italic;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.5s forwards;
+}
+
+.scroll-cue {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards;
+}
+.scroll-cue .line {
+  width: 2px;
+  height: 12px;
+  background: var(--accent-burgundy);
+  animation: pulseLine 2s infinite;
+}
+.scroll-cue .line:nth-child(2) { animation-delay: 0.3s; }
+.scroll-cue .line:nth-child(3) { animation-delay: 0.6s; }
+
+/* --- STICKY NAV --- */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: rgba(244, 241, 234, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(107, 45, 62, 0.1);
+  padding: 1rem 0;
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+.sticky-nav.visible { transform: translateY(0); }
+
+.sticky-nav a {
+  font-family: var(--font-decorative);
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.sticky-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-burgundy);
+  transition: width 0.3s ease;
+}
+.sticky-nav a:hover { color: var(--accent-burgundy); }
+.sticky-nav a:hover::after { width: 100%; }
+
+/* --- CONTENT (FIXED VISIBILITY) --- */
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.literary-entry {
+  margin-bottom: 6rem;
+  position: relative;
+  /* Видны по умолчанию. Анимация применяется только при наличии JS */
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Класс, который добавляет JS для активации анимации */
+.literary-entry.init-animate {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.literary-entry.init-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(107, 45, 62, 0.15);
+}
+.year-marker {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  line-height: 1;
+}
+.entry-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.entry-body p {
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+  text-align: justify;
+  hyphens: auto;
+}
+.entry-body p em {
+  color: var(--accent-burgundy);
+  font-style: italic;
+}
+
+blockquote {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  background: rgba(107, 45, 62, 0.04);
+  border-left: 3px solid var(--accent-burgundy);
+  font-family: var(--font-decorative);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-muted);
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+blockquote::before {
+  content: '❝';
+  position: absolute;
+  top: 0.5rem;
+  left: 0.8rem;
+  font-size: 2rem;
+  color: var(--accent-burgundy);
+  opacity: 0.3;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+  background: var(--bg-dark);
+  color: #d9d2c8;
+  padding: 4rem 2rem;
+  text-align: center;
+  font-family: var(--font-decorative);
+}
+.footer-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+.back-to-top {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--accent-burgundy);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: opacity 0.3s ease;
+}
+.back-to-top:hover { opacity: 0.7; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes pulseLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .entry-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .sticky-nav { gap: 1rem; padding: 0.8rem 1rem; }
+  .sticky-nav a { font-size: 0.9rem; }
+  .content { padding: 2rem 1.5rem 4rem; }
+  blockquote { padding: 1rem 1.2rem; }
+}
